@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CodeMarket · Sistemas y Desarrollo — Mendoza</title>
+<meta name="description" content="CodeMarket, sistemas y desarrollo en Mendoza: aplicaciones Android y web de clima, fincas, deporte y automatización.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0b1b3a;--blue:#1f4fd8;--org:#f08a24;--cream:#f7f3ea;--mut:#5a6478;--line:#e3dfd3;--card:#fff}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+body{font:16px/1.65 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--cream)}
+a{color:var(--blue)}.w{max-width:1120px;margin:auto;padding:0 22px}
+header{position:sticky;top:0;z-index:9;background:rgba(11,27,58,.96);backdrop-filter:blur(8px)}
+header .w{display:flex;align-items:center;justify-content:space-between;height:62px}
+.logo{color:#fff;font-weight:600;text-decoration:none;font-size:15px;display:flex;align-items:center;gap:10px}.logo img{height:44px;width:44px;border-radius:8px;object-fit:cover}.logo b{color:var(--org)}
+nav a{color:#cdd6ea;text-decoration:none;margin-left:20px;font-size:14px}nav a:hover{color:#fff}
+.hero{background:radial-gradient(900px 400px at 85% -10%,#2a5bff55,transparent),linear-gradient(160deg,#0b1b3a,#10285a);color:#fff;padding:84px 0 70px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;left:0;bottom:0;width:100%;height:6px;background:linear-gradient(90deg,var(--org),var(--blue))}
+.tag{display:inline-block;border:1px solid #ffffff44;border-radius:99px;padding:4px 14px;font-size:13px;color:#ffd9b0;margin-bottom:18px}
+h1,h2,.prod h3,.logo b{font-family:"Playfair Display",Georgia,"Times New Roman",serif;font-weight:600}h1{font-size:clamp(32px,5vw,54px);line-height:1.1;max-width:780px}h1 span{color:var(--org)}
+.hh{display:flex;align-items:center;justify-content:space-between;gap:40px}.hl{width:260px;height:260px;border-radius:28px;object-fit:cover;box-shadow:0 20px 60px #0008,0 0 0 1px #ffffff22}@media(max-width:820px){.hl{display:none}}
+.hero p{max-width:640px;margin:20px 0 28px;color:#cdd6ea;font-size:18px}
+.btn{display:inline-block;padding:12px 22px;border-radius:10px;font-weight:700;text-decoration:none;font-size:15px;border:0;cursor:pointer}
+.b1{background:var(--org);color:#1a1205}.b2{background:transparent;color:#fff;border:1px solid #ffffff66;margin-left:10px}
+.b3{background:var(--blue);color:#fff}.b4{background:#eef2ff;color:var(--blue);margin-left:8px}
+.stats{display:flex;gap:34px;margin-top:44px;flex-wrap:wrap}.stats div{font-size:13px;color:#aebbd8}.stats b{display:block;font-size:28px;color:#fff}
+section{padding:70px 0}h2{font-size:clamp(26px,3.4vw,36px);margin-bottom:8px}
+.sub{color:var(--mut);max-width:680px;margin-bottom:34px}.k{color:var(--org);font-weight:800;font-size:13px;letter-spacing:2px;text-transform:uppercase}
+.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+.c{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}.c h3{margin-bottom:6px;font-size:18px}.c p{color:var(--mut);font-size:15px}
+.pc{padding:0;overflow:hidden}.pc h3,.pc p{padding:0 20px}.pc p{padding-bottom:22px}.pc h3{margin-top:16px}.pic{height:180px;background:var(--g);position:relative}.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.prod{display:grid;grid-template-columns:260px 1fr;gap:38px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:34px;margin-bottom:28px;box-shadow:0 10px 30px #0b1b3a0d}
+.badge{display:inline-block;font-size:12px;font-weight:700;border-radius:6px;padding:3px 9px;margin:0 6px 8px 0;background:#eef2ff;color:var(--blue)}.badge.o{background:#fff1e0;color:#b45f0a}
+.prod h3{font-size:26px;display:flex;align-items:center;gap:12px}.prod h3 img{width:42px;height:42px;border-radius:10px}
+.prod h4{margin:18px 0 6px;font-size:13px;letter-spacing:1.5px;text-transform:uppercase;color:var(--blue)}
+.prod ul,.prod ol{padding-left:20px;color:#2b3550;font-size:15px}.prod li{margin:3px 0}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:0 30px}.act{margin-top:22px}
+.ph{width:230px;height:440px;border-radius:34px;background:#0b1b3a;padding:9px;margin:auto;box-shadow:0 18px 40px #0b1b3a40;position:sticky;top:84px}
+.sc{width:100%;height:100%;border-radius:26px;overflow:hidden;position:relative;background:#eaf0fb;font-size:11px;color:#fff}
+.top{height:34px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;background:#1f4fd8}
+.map{position:absolute;inset:34px 0 52px;background:linear-gradient(135deg,#cfe0c4,#bcd3e8 55%,#dfe8d0)}
+.blob{position:absolute;border-radius:50%;filter:blur(7px)}
+.bar{position:absolute;left:0;right:0;bottom:0;height:52px;background:#fff;display:flex;justify-content:space-around;align-items:center;color:#1f4fd8;font-size:18px}
+.pill{position:absolute;left:10px;right:10px;border-radius:12px;padding:8px 10px;color:#fff;font-weight:600;line-height:1.3}
+.list{position:absolute;inset:34px 0 0;padding:10px;background:#f3f5fa;color:#0b1b3a}
+.row{background:#fff;border-radius:10px;padding:8px 10px;margin-bottom:8px;box-shadow:0 1px 3px #0001}
+.msg{max-width:80%;padding:7px 10px;border-radius:10px;margin-bottom:7px;color:#0b1b3a;background:#fff}.msg.me{margin-left:auto;background:#d9fdd3}
+.opt{border:1px solid #25d366;color:#128c4a;border-radius:8px;padding:4px 8px;margin:3px 3px 0 0;display:inline-block;font-weight:700}
+.prod.web{grid-template-columns:480px 1fr}.mon{width:100%;background:#0b1b3a;border-radius:14px 14px 4px 4px;padding:10px 10px 14px;box-shadow:0 18px 40px #0b1b3a40}.mon .sc{height:auto;aspect-ratio:1920/912;border-radius:6px;background:#eaf0fb}.mon:after{content:"";display:block;width:36%;height:14px;background:#c9cfdb;margin:14px auto -34px;border-radius:0 0 10px 10px}
+.bw{height:26px;background:#dfe5f1;display:flex;align-items:center;gap:6px;padding:0 10px;color:#5a6478}.bw i{width:9px;height:9px;border-radius:50%;background:#e8433e}.bw i+i{background:#f5c51a}.bw i+i+i{background:#2fb36a}.bw span{margin-left:10px;background:#fff;border-radius:99px;padding:2px 12px;font-size:10px;flex:1}
+.side{position:absolute;left:0;top:26px;bottom:0;width:112px;background:#0b1b3a;color:#cdd6ea;padding:10px;line-height:2}.side b{color:#fff;display:block}
+.shot{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;z-index:5;background:#000}
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
+.steps div{counter-increment:s;background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 18px 18px 58px;position:relative;font-size:14.5px}
+.steps div:before{content:counter(s);position:absolute;left:16px;top:16px;width:30px;height:30px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:800}
+code,pre{background:#0b1b3a;color:#ffd9b0;border-radius:8px;font-size:13px}code{padding:1px 6px}pre{padding:12px 14px;overflow-x:auto;margin-top:10px}
+.dark{background:var(--ink);color:#fff}.dark .sub{color:#aebbd8}
+.tech{display:flex;flex-wrap:wrap;gap:10px}.tech span{border:1px solid #ffffff30;border-radius:10px;padding:8px 14px;font-size:14px;background:#ffffff0d}.tech b{color:var(--org)}
+.ct{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}.ct a{display:block;text-decoration:none;background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;color:var(--ink)}.ct a:hover{border-color:var(--blue)}.ct small{color:var(--mut);display:block}.ct b{font-size:19px}
+footer{background:#07122a;color:#8d9ab8;text-align:center;padding:28px 12px;font-size:13px}
+@media(max-width:900px){.prod.web{grid-template-columns:1fr}}
+@media(max-width:820px){.prod{grid-template-columns:1fr;padding:22px}.ph{position:static}.cols{grid-template-columns:1fr}nav{display:none}.b2{margin:10px 0 0}}
+</style></head><body>
+<header><div class="w"><a class="logo" href="#top"><img src="img/logo.png" alt="CodeMarket"><span>Code<b style="color:var(--org)">Market</b> <span style="font-weight:400;font-size:12px;color:#8d9ab8;letter-spacing:2px">SISTEMAS</span></span></a>
+<nav><a href="#nosotros">Quiénes somos</a><a href="#productos">Productos</a><a href="#instalar">Instalación</a><a href="#tecnologia">Tecnología</a><a href="#contacto">Contacto</a></nav></div></header>
+
+<div class="hero" id="top"><div class="w hh"><div>
+<span class="tag">Ciudad de Mendoza · Argentina</span>
+<h1>Software a medida que <span>resuelve problemas reales</span> de Mendoza</h1>
+<p>Diseñamos y desarrollamos aplicaciones Android y sistemas web para el campo, el comercio, el deporte y la atención a clientes. Soluciones simples de usar, pensadas desde el celular.</p>
+<a class="btn b1" href="#productos">Ver nuestros productos</a><a class="btn b2" href="#contacto">Consultar por licencias</a>
+<div class="stats"><div><b>5</b>aplicaciones y sistemas</div><div><b>Android + Web</b>para celular y PC</div><div><b>Licencias</b>con prueba gratis</div></div>
+</div><img class="hl" src="img/logo.png" alt="Logo CodeMarket Sistemas"></div></div>
+
+<section id="nosotros"><div class="w">
+<div class="k">Quiénes somos</div><h2>CodeMarket, sistemas y desarrollo</h2>
+<p class="sub">Somos un estudio de desarrollo de Mendoza dirigido por Maximiliano Barros. Creamos herramientas digitales propias y a medida: desde alertas meteorológicas para productores y conductores hasta sistemas de turnos, cobro, páginas web y chatbots para negocios y artesanos.</p>
+<div class="g3">
+<div class="c pc"><div class="pic" style="--g:linear-gradient(160deg,#1c2b4a,#4a6a9a)"><img src="fotos/nubes-lluvia.jpg" alt="Nubes de lluvia" onerror="this.remove()"></div><h3>Datos que protegen</h3><p>Integramos fuentes oficiales y satelitales para avisar a tiempo de heladas, granizo, tormentas y zonda.</p></div>
+<div class="c pc"><div class="pic" style="--g:linear-gradient(160deg,#0b1b3a,#1f4fd8)"><img src="fotos/celular.jpg" alt="Persona usando un celular" onerror="this.remove()"></div><h3>Pensado para el celular</h3><p>Todo se usa desde el teléfono, con pantallas claras, botones grandes y pocos pasos.</p></div>
+<div class="c pc"><div class="pic" style="--g:linear-gradient(160deg,#3a2a14,#f08a24)"><img src="fotos/llave-licencia.jpg" alt="Llave" onerror="this.remove()"></div><h3>Licencias por equipo</h3><p>Prueba gratuita en cada producto y licencias mensuales, trimestrales o anuales, activadas con una clave.</p></div>
+<div class="c pc"><div class="pic" style="--g:linear-gradient(160deg,#10285a,#6b7fa8)"><img src="fotos/apreton-manos.jpg" alt="Apretón de manos" onerror="this.remove()"></div><h3>Trato directo</h3><p>Soporte y ajustes por WhatsApp, con personalización para cada cliente.</p></div>
+</div></div></section>
+
+<section id="productos" style="background:#fff;border-block:1px solid var(--line)"><div class="w">
+<div class="k">Productos</div><h2>Nuestras aplicaciones y sistemas</h2>
+<p class="sub">Para qué sirve cada una, cómo se usa y cómo instalarla. Capturas reales de cada aplicación.</p>
+<div id="lista"></div></div></section>
+
+<section id="instalar"><div class="w">
+<div class="k">Instalación</div><h2>Cómo instalar nuestras apps</h2>
+<p class="sub">No hace falta Google Play ni ningún programa extra. Descargás la app y la instalás en un minuto.</p>
+<div class="steps">
+<div><b>Descargá la app</b><br>Tocá <b>Descargar app</b> en el producto que elijas. Se baja un archivo <code>.apk</code> a tu celular.</div>
+<div><b>Abrí el archivo</b><br>Desde las notificaciones o la carpeta <b>Descargas</b>. Si Android lo pide, permití <b>Instalar apps desconocidas</b> para tu navegador.</div>
+<div><b>Si aparece un aviso de seguridad</b><br>Play Protect puede bloquear apps que no están en Play Store. Tocá <b>Más detalles</b> y luego <b>Instalar de todos modos</b>.</div>
+<div><b>Dá los permisos</b><br>Aceptá notificaciones y ubicación. Para que avise con la app cerrada, poné la batería en <b>Sin restricciones</b>.</div>
+<div><b>Activá tu licencia</b><br>Tocá 🔑, copiá el ID del equipo y enviámelo por WhatsApp. Pegás la clave que te llega y queda activa. Todas incluyen prueba gratis.</div>
+</div>
+<div class="c" style="margin-top:20px"><h3>Versión web de TiempoMDZ (computadora)</h3><p>No se instala: abrí el enlace desde Chrome, Edge o Firefox. Si querés, en Chrome tocá <b>Instalar</b> en la barra de direcciones para crear un acceso directo como si fuera un programa.</p></div>
+</div></section>
+
+<section id="tecnologia" class="dark"><div class="w">
+<div class="k">Tecnología</div><h2>Lenguajes y herramientas</h2>
+<p class="sub">Combinamos desarrollo nativo Android con tecnologías web, para lograr apps rápidas, que funcionan en segundo plano y se actualizan fácil.</p>
+<div class="tech"><span><b>Kotlin</b> · Android nativo</span><span><b>Jetpack Compose</b> · interfaces</span><span><b>JavaScript</b> · lógica y mapas</span><span><b>HTML5 + CSS3</b> · interfaces web y PWA</span><span><b>Firebase</b> · Auth y Firestore</span><span><b>Cloudflare Workers</b> · servidores</span><span><b>GitHub Actions</b> · compilación</span><span><b>OpenStreetMap / osmdroid</b></span><span><b>Gradle</b> · Android Studio</span><span><b>Python</b> · datos de rayos</span></div>
+</div></section>
+
+<section id="contacto"><div class="w">
+<div class="k">Contacto</div><h2>Hablemos de tu proyecto</h2>
+<p class="sub">Consultas, demostraciones, licencias y desarrollos a medida. Respondemos por WhatsApp.</p>
+<div class="ct">
+<a href="https://wa.me/5492615117220"><small>WhatsApp</small><b>261 511-7220</b></a>
+<a href="https://instagram.com/codemarket.mdz"><small>Instagram</small><b>@codemarket.mdz</b></a>
+<a href="mailto:codemarketmdz@gmail.com"><small>Correo</small><b>codemarketmdz@gmail.com</b></a>
+<a href="#top"><small>Ubicación</small><b>Ciudad de Mendoza, Argentina</b></a>
+</div></div></section>
+<footer>© 2026 CodeMarket ® · Sistemas y Desarrollo · Maximiliano Barros · Mendoza, Argentina</footer>
+
+<script>
+const mk={
+map:`<div class="top">TiempoMDZ</div><div class="map"><div class="blob" style="left:20px;top:40px;width:90px;height:70px;background:#2fb36a99"></div><div class="blob" style="left:90px;top:100px;width:100px;height:80px;background:#f5c51acc"></div><div class="blob" style="left:60px;top:150px;width:60px;height:50px;background:#e8433eaa"></div><div style="position:absolute;left:112px;top:200px;font-size:20px">📍</div></div><div class="pill" style="top:46px;background:#e8433e">⚡ Tormenta fuerte a 18 km · llega en 25 min</div><div class="bar"><span>🗺️</span><span>📡</span><span>⚠️</span><span>🚗</span></div>`,
+web:`<div class="bw"><i></i><i></i><i></i><span>🔒 tiempomdz · clima en vivo Mendoza</span></div><div class="side"><b>TiempoMDZ</b>☁️ Nubes<br>📡 Radar<br>📍 Estaciones<br>⚡ Rayos<br>⚠️ Avisos<br>🔑 Licencia</div><div class="map" style="left:112px;top:26px;bottom:0"><div class="blob" style="left:40px;top:50px;width:170px;height:100px;background:#6a5acdaa"></div><div class="blob" style="left:190px;top:120px;width:110px;height:70px;background:#2fb36a99"></div><div class="blob" style="left:120px;top:160px;width:70px;height:50px;background:#e8433eaa"></div></div><div class="pill" style="top:40px;left:126px;right:auto;width:200px;background:#1f4fd8">📡 Radar Santa Rosa · 56 estaciones</div><div class="pill" style="top:40px;right:12px;left:auto;width:150px;background:#e8433e;color:#fff">⚡ Tormenta a 18 km</div>`,
+finca:`<div class="top" style="background:#2e7d4f">FincaMDZ</div><div class="map" style="background:linear-gradient(135deg,#d7e6c6,#c9dcb4)"><div style="position:absolute;left:34px;top:46px;width:150px;height:120px;border:3px solid #fff;border-radius:6px;background:#8fc7ff55"></div><div class="blob" style="left:40px;top:120px;width:70px;height:40px;background:#3b6ee8cc"></div><div style="position:absolute;left:68px;top:130px;color:#fff;font-weight:800">❄ 1 °C</div></div><div class="pill" style="top:46px;background:#3b6ee8">❄ Helada hoy 04:00 · sector bajo</div><div class="bar" style="color:#2e7d4f"><span>🌾</span><span>🌧️</span><span>📋</span><span>⚙️</span></div>`,
+fut:`<div class="top" style="background:#1f9d55">⚽ Fútbol Cerca ☰</div><div class="map" style="background:linear-gradient(135deg,#cfe6d2,#bcd8c4)"><div style="position:absolute;left:40px;top:60px;font-size:24px">⚽</div><div style="position:absolute;left:130px;top:110px;font-size:24px">👤</div><div style="position:absolute;left:90px;top:170px;font-size:20px">🔵</div></div><div class="pill" style="top:46px;background:#1f9d55">Partido Fútbol 5 a 2,4 km</div><div class="bar" style="color:#1f9d55"><span>🏠</span><span>📅</span><span>🙂</span></div>`,
+bot:`<div class="top" style="background:#128c4a">botcodemarket</div><div class="list" style="background:#e9e2d6"><div class="msg">Hola, quiero hacer una consulta</div><div class="msg me">¡Hola! Soy el asistente 🤖 Elegí una opción:<br><span class="opt">1 Turnos</span><span class="opt">2 Precios</span><span class="opt">3 Hablar con una persona</span></div><div class="msg">Turnos</div><div class="msg me">Reservá acá 👉 link de agenda</div></div>`};
+const WEB="https://codemarketmdz-maker.github.io/Clima/";
+const P=[
+{id:"tiempomdz",t:"TiempoMDZ · Android",img:"img/tiempomdz.png",m:"map",b:["Android","Nativa + web"],o:["Heladas","Granizo","Zonda"],
+d:"Aplicación de clima en vivo para Mendoza. Muestra en un mapa la lluvia, las tormentas, el viento y el zonda, y avisa con anticipación cuando algo se acerca a tu ubicación, incluso con el celular en silencio y la pantalla apagada.",
+f:["Mapa con radar, satélite GOES, rayos, nubes y estaciones meteorológicas","Alertas oficiales del SMN y sismos del INPRES","Aviso de heladas, granizo, tormentas y viento por zona","Modo Conducción: de dónde a dónde, contingencias del camino y ruta de escape","Botón SOS y modo persona para quien camina","Vigilancia en segundo plano con sonido, vibración y voz","Pronóstico por horas y de 14 días; botones ‘es real / falsa alarma’"],
+u:["Abrí la app y permití ubicación y notificaciones","Elegí capas del mapa (radar, rayos, estaciones)","Activá la vigilancia para recibir alertas con la app cerrada","En Conducción cargá origen y destino para ver el estado del camino"],
+z:"TiempoMDZ.apk",ap:"app/build.gradle.kts · flujo ‘Clima MDZ Android Release’"},
+{id:"tiempoweb",t:"TiempoMDZ · Versión Web (PC)",img:"img/tiempomdz.png",m:"web",b:["Web","PWA para PC"],o:["GitHub Pages","Cloudflare"],
+d:"La misma plataforma meteorológica para computadora, sin instalar nada: se abre desde el navegador. Ideal para oficinas, fincas y centros de monitoreo que necesitan ver el mapa grande.",
+f:["Radar del SMN de Santa Rosa superpuesto en el mapa","Capa de estaciones FePEDI, ISCAMEN y COVIAR con cruce de datos","Alertas de helada con umbral configurable y aviso de posible granizo por radar","Datos oficiales (SMN, INPRES, METAR) actualizados cada ~10 minutos","Licencias fijas por equipo con clave firmada y panel admin.html"],
+u:["Entrá a la dirección del sitio desde Chrome, Edge o Firefox","Tocá 🔑 para ver tu ID y pedí la licencia por WhatsApp","Pegá la clave recibida y activá","Usá los botones 📡 Radar y 📍 Estaciones"],
+z:"-",ap:"web · publicar en GitHub Pages (ver Instalación)"},
+{id:"finca",t:"FincaMDZ",img:"img/fincamdz.png",m:"finca",b:["Android","Agro"],o:["Helada por sector","Agua de montaña"],
+d:"App independiente para dueños de finca. Dibujás el contorno del campo y la app calcula todo contra ese contorno: en qué parte hiela primero, cuándo llega una tormenta al borde y si baja agua de la montaña hacia tu campo.",
+f:["Mapa de frío por sector según relieve y 3 modelos de pronóstico (ECMWF, GFS, ICON)","Umbral de daño por cultivo y etapa, editable por finca","Tormenta y granizo con hora de llegada al borde (radar + satélite + rayos)","Agua de montaña: cuenca que descarga hacia tu finca y tiempo de llegada","Ficha por finca con horas, histórico, bitácora y avisos configurables","Alarma con la app cerrada"],
+u:["Creá tu finca y dibujá el contorno en el mapa","Elegí cultivo y etapa","Ajustá con tu termómetro en el sector más frío","Activá los avisos y la vigilancia"],
+z:"FincaMDZ.apk",ap:"app/build.gradle.kts · flujo ‘FincaMDZ Android Release’"},
+{id:"futbol",t:"Fútbol Cerca",img:"img/futbolcerca.png",m:"fut",b:["Android","Comunidad"],o:["Firebase","Mapa"],
+d:"Red para organizar partidos y encontrar jugadores cerca. En un mapa se ven los partidos abiertos y los jugadores disponibles, con tarjetas que indican a cuántos kilómetros están.",
+f:["Mapa con partidos (pelota) y jugadores disponibles (busto)","Formatos Fútbol 3, 5, 7 y 11","Organizadores verificados con alias y dirección exacta","Confirmados visibles, valoraciones, ranking e historial de partidos","Recordatorio unas 3 horas antes del partido","Panel de administración y licencias de jugador y organizador"],
+u:["Registrate y aceptá los Términos y Condiciones","Completá tu perfil: días, horarios y posiciones","Buscá un partido cercano y postulate","Si querés organizar, pedí el alta de organizador"],
+z:"FutbolCerca.apk",ap:"app/build.gradle.kts · flujo ‘main.yml’ · requiere proyecto Firebase propio"},
+{id:"bot",t:"AutoResponder · botcodemarket",img:"",m:"bot",b:["Android","WhatsApp"],o:["Chatbot","Sin IA"],
+d:"Responde automáticamente los mensajes de WhatsApp o WhatsApp Business desde tu propio celular, en segundos, con menús de opciones, imágenes y links. Atiende fuera de horario y te avisa cuando un cliente quiere hablar con una persona.",
+f:["Editor visual de reglas y menús con submenús y botones táctiles","Respuestas con texto, imágenes, links, emojis y audios pregrabados","Elegí a quién responder o excluir, y si usa WhatsApp, Business o ambos","Demora configurable, cierre automático a los 30 minutos y recuperación de la charla","Alerta con sonido y pantalla cuando piden hablar con una persona","Contador diario de respondidos, vista previa e ingreso con huella"],
+u:["Instalá la app y concedé acceso a las notificaciones","Creá tus reglas y menús desde el editor","Elegí el WhatsApp a atender y activá el servicio","Probá desde la pantalla de prueba antes de salir"],
+z:"botcodemarket.apk",ap:"flujo ‘Compilar APK’ · acceso a notificaciones"}];
+document.getElementById("lista").innerHTML=P.map(p=>`<article class="prod ${p.m=='web'?'web':''}" id="${p.id}"><div>${p.m=="web"?`<div class="mon"><div class="sc">${mk[p.m]}<img class="shot" src="pantallas/${p.id}.jpg" alt="Captura de ${p.t}" onerror="if(!this.dataset.t){this.dataset.t=1;this.src=this.src.replace('.jpg','.png')}else this.remove()"></div></div>`:`<div class="ph"><div class="sc">${mk[p.m]}<img class="shot" src="pantallas/${p.id}.jpg" alt="Captura de ${p.t}" onerror="if(!this.dataset.t){this.dataset.t=1;this.src=this.src.replace('.jpg','.png')}else this.remove()"></div></div>`}</div><div>
+<h3>${p.img?`<img src="${p.img}" alt="">`:"🤖 "}${p.t}</h3><div style="margin-top:8px">${p.b.map(x=>`<span class="badge">${x}</span>`).join("")}${p.o.map(x=>`<span class="badge o">${x}</span>`).join("")}</div>
+<p style="margin-top:8px;color:#2b3550">${p.d}</p>
+<div class="cols"><div><h4>Qué hace</h4><ul>${p.f.map(x=>`<li>${x}</li>`).join("")}</ul></div><div><h4>Cómo se usa</h4><ol>${p.u.map(x=>`<li>${x}</li>`).join("")}</ol><h4>Instalación</h4><p style="font-size:14px;color:#2b3550">${p.m=="web"?"Sin instalación: se abre desde el navegador de tu PC.":"Descargá el APK y seguí los pasos de la sección <a href=\"#instalar\">Instalación</a>."}</p></div></div>
+<div class="act">${p.m=="web"?`<a class="btn b3" href="${WEB}" target="_blank" rel="noopener">Abrir TiempoMDZ Web ↗</a>`:`<a class="btn b3" href="apk/${p.z}" download>⬇ Descargar app (APK)</a>`}<a class="btn b4" href="https://wa.me/5492615117220?text=${encodeURIComponent('Hola, quiero consultar por la licencia de '+p.t)}">Pedir licencia</a></div></div></article>`).join("");
+</script></body></html>
