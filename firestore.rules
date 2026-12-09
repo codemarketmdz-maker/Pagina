@@ -1,0 +1,29 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAdmin() { return request.auth != null && request.auth.uid == 'FCh64PYOIdXT6EQxTE93vdp5Be72'; }
+    function allowedCounterKeys() {
+      return ['site_visits',
+        'app_visits_tiempomdz','app_visits_tiempoweb','app_visits_finca','app_visits_futbol','app_visits_bot',
+        'downloads_tiempomdz','downloads_tiempoweb','downloads_finca','downloads_futbol','downloads_bot'];
+    }
+    function validNewCounters() {
+      return request.resource.data.keys().hasOnly(allowedCounterKeys()) &&
+        request.resource.data.keys().size() > 0 &&
+        request.resource.data.values().hasOnly([1]);
+    }
+    function validIncrement() {
+      let changed = request.resource.data.diff(resource.data).affectedKeys();
+      return changed.size() > 0 && changed.hasOnly(allowedCounterKeys()) &&
+        changed.hasOnly(request.resource.data.keys()) &&
+        changed.size() == 1 &&
+        request.resource.data[changed.toList()[0]] == resource.data.get(changed.toList()[0], 0) + 1;
+    }
+    match /stats/{statId} {
+      allow read: if statId == 'totals' || isAdmin();
+      allow create: if validNewCounters();
+      allow update: if validIncrement();
+      allow delete: if isAdmin();
+    }
+  }
+}

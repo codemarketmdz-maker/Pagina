@@ -1,0 +1,36 @@
+CODEMARKET - CONFIGURACIÓN DE CONTADORES Y ADMINISTRADOR
+
+Incluye:
+- Contador público de visitas y descargas en cada ficha de aplicación.
+- Registro de visitas generales del sitio.
+- Panel privado en admin.html con totales, períodos (hoy, últimos 7 días y últimos 30 días), ranking y detalle por app.
+- Firebase Authentication para el acceso administrador y Cloud Firestore para almacenar los contadores.
+
+IMPORTANTE: el ZIP está preparado, pero no puede conectarse a tu cuenta hasta que completes la configuración del proyecto Firebase. No compartas tu contraseña.
+
+1) Firebase Console: https://console.firebase.google.com/
+   Creá un proyecto (o usá uno existente).
+2) En Authentication > Sign-in method, habilitá “Correo electrónico/Contraseña”.
+3) En Authentication > Users, agregá tu usuario administrador con tu correo y una contraseña segura.
+4) En Project settings > General > Your apps, registrá una aplicación web (ícono </>) y copiá el objeto firebaseConfig.
+5) El archivo firebase-config.js ya contiene la configuración web que compartiste para el proyecto codematket. No agregues la contraseña del administrador allí.
+6) En Firestore Database, creá la base de datos. En Rules, pegá el contenido de firestore.rules, El UID de administrador ya está incorporado en firestore.rules. Copiá el contenido completo de ese archivo en Firestore > Rules y presioná Publicar. No cambies el UID.
+7) Subí todos los archivos del directorio Pagina-main a GitHub Pages, manteniendo las carpetas y los archivos en la misma estructura.
+8) Abrí https://TU-USUARIO.github.io/TU-REPOSITORIO/admin.html e ingresá con el correo y contraseña del usuario administrador.
+
+CÓMO SE CUENTA:
+- Visita general: una vez por navegador y día (sessionStorage).
+- Visita de una app: cuando su ficha entra en pantalla, una vez por navegador y día.
+- Descarga: cuando se toca el botón de descarga APK. Cuenta el clic, no confirma instalación.
+- TiempoMDZ Web: tiene contador de visitas; no tiene contador de descargas APK.
+
+NOTAS:
+- Los contadores públicos leen solamente el documento de totales. Los documentos diarios quedan reservados al administrador.
+- Las reglas limitan las escrituras públicas a incrementos unitarios de contadores permitidos. Esto reduce escrituras arbitrarias, pero no es protección absoluta contra automatización o tráfico falso.
+- Firebase Spark gratuito tiene límites de uso. Si el tráfico crece, revisá el consumo en Firebase Console.
+- Las estadísticas empiezan en cero; no se inventan ni se importan visitas anteriores.
+
+UID administrador configurado: FCh64PYOIdXT6EQxTE93vdp5Be72
+Proyecto Firebase: codematket
+
+IMPORTANTE: las estadísticas comienzan desde cero al publicar la integración; no se recuperan visitas anteriores. El contador de descargas registra el clic que inicia la descarga, no una instalación confirmada.

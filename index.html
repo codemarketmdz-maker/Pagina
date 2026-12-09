@@ -34,6 +34,7 @@ section{padding:70px 0}h2{font-size:clamp(26px,3.4vw,36px);margin-bottom:8px}
 .prod h4{margin:18px 0 6px;font-size:13px;letter-spacing:1.5px;text-transform:uppercase;color:var(--blue)}
 .prod ul,.prod ol{padding-left:20px;color:#2b3550;font-size:15px}.prod li{margin:3px 0}
 .cols{display:grid;grid-template-columns:1fr 1fr;gap:0 30px}.act{margin-top:22px}
+.live-counters{display:flex;gap:18px;flex-wrap:wrap;margin:14px 20px 0;color:#5a6478;font-size:13px}.live-counters span{display:inline-flex;align-items:center;gap:6px;background:#f3f6fc;border:1px solid #e3e9f5;border-radius:8px;padding:5px 10px}.live-counters b{color:#0b1b3a;font-variant-numeric:tabular-nums}
 .ph{width:230px;height:440px;border-radius:34px;background:#0b1b3a;padding:9px;margin:auto;box-shadow:0 18px 40px #0b1b3a40;position:sticky;top:84px}
 .sc{width:100%;height:100%;border-radius:26px;overflow:hidden;position:relative;background:#eaf0fb;font-size:11px;color:#fff}
 .top{height:34px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;background:#1f4fd8}
@@ -153,6 +154,90 @@ z:"botcodemarket.apk",ap:"flujo ‘Compilar APK’ · acceso a notificaciones"}]
 document.getElementById("lista").innerHTML=P.map(p=>`<article class="prod ${p.m=='web'?'web':''}" id="${p.id}"><div>${p.m=="web"?`<div class="mon"><div class="sc">${mk[p.m]}<img class="shot" src="pantallas/${p.id}.jpg" alt="Captura de ${p.t}" onerror="if(!this.dataset.t){this.dataset.t=1;this.src=this.src.replace('.jpg','.png')}else this.remove()"></div></div>`:`<div class="ph"><div class="sc">${mk[p.m]}<img class="shot" src="pantallas/${p.id}.jpg" alt="Captura de ${p.t}" onerror="if(!this.dataset.t){this.dataset.t=1;this.src=this.src.replace('.jpg','.png')}else this.remove()"></div></div>`}</div><div>
 <h3>${p.img?`<img src="${p.img}" alt="">`:"🤖 "}${p.t}</h3><div style="margin-top:8px">${p.b.map(x=>`<span class="badge">${x}</span>`).join("")}${p.o.map(x=>`<span class="badge o">${x}</span>`).join("")}</div>
 <p style="margin-top:8px;color:#2b3550">${p.d}</p>
+<div class="live-counters" data-app-counter="${p.id}"><span>👁 Visitas: <b data-counter-visits="${p.id}">—</b></span><span>⬇ Descargas: <b data-counter-downloads="${p.id}">—</b></span></div>
 <div class="cols"><div><h4>Qué hace</h4><ul>${p.f.map(x=>`<li>${x}</li>`).join("")}</ul></div><div><h4>Cómo se usa</h4><ol>${p.u.map(x=>`<li>${x}</li>`).join("")}</ol><h4>Instalación</h4><p style="font-size:14px;color:#2b3550">${p.m=="web"?"Sin instalación: se abre desde el navegador de tu PC.":"Descargá el APK y seguí los pasos de la sección <a href=\"#instalar\">Instalación</a>."}</p></div></div>
-<div class="act">${p.m=="web"?`<a class="btn b3" href="${WEB}" target="_blank" rel="noopener">Abrir TiempoMDZ Web ↗</a>`:`<a class="btn b3" href="apk/${p.z}" download>⬇ Descargar app (APK)</a>`}<a class="btn b4" href="https://wa.me/5492615117220?text=${encodeURIComponent('Hola, quiero consultar por la licencia de '+p.t)}">Pedir licencia</a></div></div></article>`).join("");
-</script></body></html>
+<div class="act">${p.m=="web"?`<a class="btn b3" href="${WEB}" target="_blank" rel="noopener">Abrir TiempoMDZ Web ↗</a>`:`<a class="btn b3" href="apk/${p.z}" download data-track-download="${p.id}">⬇ Descargar app (APK)</a>`}<a class="btn b4" href="https://wa.me/5492615117220?text=${encodeURIComponent('Hola, quiero consultar por la licencia de '+p.t)}">Pedir licencia</a></div></div></article>`).join("");
+</script>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+import { getFirestore, doc, getDoc, runTransaction } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+import { firebaseConfig } from "./firebase-config.js";
+
+const appIds = ["tiempomdz", "tiempoweb", "finca", "futbol", "bot"];
+const field = (kind, id) => kind === "site" ? "site_visits" : `${kind}_${id}`;
+const nowLocal = new Date();
+const today = `${nowLocal.getFullYear()}-${String(nowLocal.getMonth()+1).padStart(2,"0")}-${String(nowLocal.getDate()).padStart(2,"0")}`;
+const dailyDoc = `day_${today}`;
+let db = null;
+
+function configured() { return firebaseConfig && firebaseConfig.apiKey && !String(firebaseConfig.apiKey).includes("PEGAR_"); }
+async function incrementCounter(counterField) {
+  if (!db) return;
+  for (const docId of ["totals", dailyDoc]) {
+    const ref = doc(db, "stats", docId);
+    await runTransaction(db, async tx => {
+      const snap = await tx.get(ref);
+      if (snap.exists()) tx.update(ref, { [counterField]: Number(snap.data()[counterField] || 0) + 1 });
+      else tx.set(ref, { [counterField]: 1 });
+    });
+  }
+}
+async function loadPublicCounters() {
+  if (!db) return;
+  try {
+    const snap = await getDoc(doc(db, "stats", "totals"));
+    const data = snap.exists() ? snap.data() : {};
+    for (const id of appIds) {
+      const v = document.querySelector(`[data-counter-visits="${id}"]`);
+      const d = document.querySelector(`[data-counter-downloads="${id}"]`);
+      if (v) v.textContent = Number(data[field("app_visits", id)] || 0).toLocaleString("es-AR");
+      if (d) d.textContent = Number(data[field("downloads", id)] || 0).toLocaleString("es-AR");
+    }
+  } catch (e) { console.warn("No se pudieron leer los contadores de CodeMarket:", e); }
+}
+
+try {
+  if (configured()) {
+    const firebaseApp = initializeApp(firebaseConfig);
+    db = getFirestore(firebaseApp);
+    const sessionKey = `cm_site_visit_${today}`;
+    if (!sessionStorage.getItem(sessionKey)) {
+      sessionStorage.setItem(sessionKey, "1");
+      incrementCounter(field("site", "")).catch(console.warn);
+    }
+    const cards = document.querySelectorAll("[data-app-counter]");
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver(entries => {
+        for (const entry of entries) if (entry.isIntersecting) {
+          const id = entry.target.dataset.appCounter;
+          const key = `cm_app_visit_${id}_${today}`;
+          if (!sessionStorage.getItem(key)) {
+            sessionStorage.setItem(key, "1");
+            incrementCounter(field("app_visits", id)).then(loadPublicCounters).catch(console.warn);
+          }
+          observer.unobserve(entry.target);
+        }
+      }, { threshold: 0.15 });
+      cards.forEach(card => observer.observe(card));
+    } else {
+      cards.forEach(card => {
+        const id = card.dataset.appCounter;
+        const key = `cm_app_visit_${id}_${today}`;
+        if (!sessionStorage.getItem(key)) { sessionStorage.setItem(key, "1"); incrementCounter(field("app_visits", id)).catch(console.warn); }
+      });
+    }
+    document.querySelectorAll("[data-track-download]").forEach(link => link.addEventListener("click", async event => {
+      if (link.dataset.counted === "1") { link.dataset.counted = "2"; return; }
+      event.preventDefault();
+      try { await incrementCounter(field("downloads", link.dataset.trackDownload)); await loadPublicCounters(); }
+      catch (e) { console.warn("No se pudo registrar la descarga:", e); }
+      link.dataset.counted = "1";
+      link.click();
+    }));
+    loadPublicCounters();
+  } else {
+    console.info("CodeMarket: falta configurar Firebase en firebase-config.js");
+  }
+} catch (e) { console.error("Error inicializando estadísticas de CodeMarket:", e); }
+</script>
+</body></html>
