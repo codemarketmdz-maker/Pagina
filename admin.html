@@ -18,7 +18,7 @@ import { getFirestore, doc, getDoc, collection, getDocs, query, where, orderBy }
 import { firebaseConfig } from "./firebase-config.js";
 const ADMIN_UID="FCh64PYOIdXT6EQxTE93vdp5Be72";
 const $=id=>document.getElementById(id);
-const apps=[{id:"tiempomdz",name:"TiempoMDZ · Android"},{id:"tiempoweb",name:"TiempoMDZ · Web"},{id:"finca",name:"FincaMDZ"},{id:"futbol",name:"Fútbol Cerca"},{id:"bot",name:"AutoResponder"}];
+const apps=[{id:"tiempomdz",name:"TiempoMDZ · Android"},{id:"tiempoweb",name:"TiempoMDZ · Web"},{id:"finca",name:"FincaMDZ"},{id:"futbol",name:"Fútbol Cerca"},{id:"bot",name:"AutoResponder"},{id:"crecidas",name:"AlertaCrecidasCBA"}];
 const num=v=>Number(v||0).toLocaleString("es-AR");
 let db,auth,allDays=[];
 function ready(){return firebaseConfig?.apiKey&&!String(firebaseConfig.apiKey).includes("PEGAR_")}

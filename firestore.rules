@@ -4,8 +4,8 @@ service cloud.firestore {
     function isAdmin() { return request.auth != null && request.auth.uid == 'FCh64PYOIdXT6EQxTE93vdp5Be72'; }
     function allowedCounterKeys() {
       return ['site_visits',
-        'app_visits_tiempomdz','app_visits_tiempoweb','app_visits_finca','app_visits_futbol','app_visits_bot',
-        'downloads_tiempomdz','downloads_tiempoweb','downloads_finca','downloads_futbol','downloads_bot'];
+        'app_visits_tiempomdz','app_visits_tiempoweb','app_visits_finca','app_visits_futbol','app_visits_bot','app_visits_crecidas',
+        'downloads_tiempomdz','downloads_tiempoweb','downloads_finca','downloads_futbol','downloads_bot','downloads_crecidas'];
     }
     function validNewCounters() {
       return request.resource.data.keys().hasOnly(allowedCounterKeys()) &&
